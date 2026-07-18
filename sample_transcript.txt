@@ -1,0 +1,24 @@
+[00:00:10] Priya: Hi everyone. Thanks for joining today's API Design Alignment Sync. We need to finalize the schema for the v2 API endpoints and align on our release schedule.
+[00:00:25] Tom: Hey Priya. Agreed. I've prepared a draft, but we have a few unresolved questions about standardizing pagination and error formats.
+[00:00:38] Charlie: Thanks Tom. I also think we need to review how the authentication token refresh endpoint behaves. It's causing some intermittent mobile client logouts.
+[00:01:00] Priya: Okay, let's address authentication refresh first. Charlie, what is your proposal?
+[00:01:08] Charlie: I propose we extend the refresh token expiration to 7 days instead of the current 24 hours, and implement automatic token rotation on the client side.
+[00:01:22] Tom: That makes sense. It matches standard OAuth practices and will significantly reduce mobile logouts. Let's go with that.
+[00:01:30] Priya: Perfect, that's decided. Let's extend refresh tokens to 7 days and use rotation. Charlie, can you write the updated authorization schema by Wednesday?
+[00:01:42] Charlie: Sure, I will complete the auth schema update by this Wednesday.
+[00:01:48] Priya: Great. Now Tom, what's the issue with pagination?
+[00:01:54] Tom: Right now, we're using offset-based pagination in v1, but for v2 I highly recommend cursor-based pagination. It performs much better for our large datasets.
+[00:02:10] Charlie: Yes, cursor-based pagination is definitely the way to go. It avoids the performance degradation we see with deep page offsets.
+[00:02:22] Priya: Okay, cursor-based pagination is approved for all v2 list endpoints. Let's document this pattern. Tom, will you add the cursor pagination spec to our API docs by Thursday?
+[00:02:35] Tom: Yes, I will write the cursor pagination specification and publish it to GitBook by Thursday.
+[00:02:42] Priya: Excellent. What about the error format?
+[00:02:47] Tom: I propose we adopt the RFC 7807 Problem Details standard. It provides a machine-readable JSON format for API errors, rather than our custom string errors.
+[00:03:02] Charlie: I support that. Standardizing on RFC 7807 will make integration much cleaner for frontend developers.
+[00:03:12] Priya: Agreed. Let's standardize on RFC 7807 error structures. Tom, you'll be responsible for creating the standard error response models in the backend codebase. Let's target Friday for that.
+[00:03:26] Tom: Got it. I'll code the error handler classes and model schemas by Friday.
+[00:03:32] Priya: Finally, let's talk about the release schedule. When can we open the beta?
+[00:03:38] Tom: We need to run full regression testing and get QA approval. If the backend schema changes are merged by Friday, QA can start on Monday.
+[00:03:50] Charlie: I can complete the integration tests by Monday morning to help QA speed up.
+[00:04:00] Priya: Okay, so the plan is: we target shipping the v2 Beta by next Friday, July 24th, subject to final QA sign-off.
+[00:04:12] Tom: Agreed. That's a solid target. I will sync with the QA team today to book their resources.
+[00:04:20] Priya: Perfect. Thanks team, let's get to work!

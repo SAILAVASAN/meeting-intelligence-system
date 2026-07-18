@@ -1,0 +1,18 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+backend/meetings.db
+backend/.env
+
+# Node packages & builds
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+
+# Local configuration
+.DS_Store
+Thumbs.db
+
+# Local portable git
+mingit/
